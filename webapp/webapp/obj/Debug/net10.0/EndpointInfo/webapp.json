@@ -1090,15 +1090,16 @@
             "format": "int32"
           },
           "codigo": {
-            "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
-              "integer",
+              "null",
               "string"
-            ],
-            "format": "int32"
+            ]
           },
           "nombre": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "uv": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
