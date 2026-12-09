@@ -52,7 +52,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
 
                 case "solventes_pendientes":
                     ViewBag.Titulo = "Habitantes solventes y pendientes";
-                    var habitantesConPagos = await _context.Habitantes
+                    var habitantesConPagos = await _context.Habitantes.OrderBy(h => h.Nombre)
                         .Include(h => h.Aportaciones)
                         .ToListAsync();
 
@@ -125,7 +125,7 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
                     ViewBag.Tipo = "habitantes";
                     ViewBag.Titulo = "Lista de habitantes";
                     var habitantes = await _context.Habitantes
-                        .OrderBy(h => h.Nombre)
+                        .OrderBy(h => h.Codigo.Length).ThenBy(h => h.Codigo)
                         .ToListAsync();
 
                     ViewBag.Resumen = $"Total de habitantes: {habitantes.Count}";
@@ -134,3 +134,6 @@ namespace ProyectoFinalSistemaDeRegistroMaferrerWeb.Controllers
         }
     }
 }
+
+
+
