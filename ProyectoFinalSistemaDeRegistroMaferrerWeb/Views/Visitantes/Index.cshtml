@@ -1,4 +1,4 @@
-@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante>
+﻿@model IEnumerable<ProyectoFinalSistemaDeRegistroMaferrerWeb.Models.Visitante>
 
 @{
     ViewData["Title"] = "Listado";
@@ -417,7 +417,8 @@
                 document.getElementById("qrMotivo").textContent = motivo;
 
                 qrContainer.innerHTML = "";
-                const payload = `MAFERRER-PASE|ID:${id}|VIS:${visitante}|CASA:${casa}|HAB:${habitante}|IN:${entrada}`;
+                const limpiar = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                const payload = `MAFERRER-PASE|ID:${id}|VIS:${limpiar(visitante)}|CASA:${limpiar(casa)}|HAB:${limpiar(habitante)}|IN:${limpiar(entrada)}`;
                 qrInstance = new QRCode(qrContainer, {
                     text: payload,
                     width: 156,
