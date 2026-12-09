@@ -29,6 +29,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MaferrerDbContext>();
     db.Database.EnsureCreated();
+    ProyectoFinalSistemaDeRegistroMaferrerWeb.Data.DbInitializer.Inicializar(db);
 }
 
 // Configure the HTTP request pipeline.
@@ -52,4 +53,5 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+
 
